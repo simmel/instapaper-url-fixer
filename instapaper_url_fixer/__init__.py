@@ -20,3 +20,5 @@ def main() -> None:
             limit=5 + len(bookmarks),
             have=",".join([str(a.bookmark_id) for a in bookmarks]),
         )
+        if not new_bookmarks:
+            break
