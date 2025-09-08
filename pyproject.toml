@@ -19,6 +19,21 @@ mypy = "^1.17.1"
 pylint = "^3.3.8"
 python-lsp-server = "^1.13.1"
 
+[tool.pylint]
+    [tool.pylint.master]
+    disable= [
+        'missing-docstring',
+        ]
+
+    output-format = 'parseable'
+
+[tool.isort]
+profile = "black"
+
+[tool.mypy]
+strict = true
+show_error_codes = true
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
