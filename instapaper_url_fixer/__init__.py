@@ -22,3 +22,13 @@ def main() -> None:
         )
         if not new_bookmarks:
             break
+
+        for b in new_bookmarks:
+            logging.info("%s", b)
+            if not b.html or len(b.html) < 100:
+                logger.warning("%s needs archive URL", b)
+                break
+        else:
+            bookmarks.extend(new_bookmarks)
+            continue  # Continue if the inner loop wasn't broken.
+        break  # Inner loop was broken, break the outer.
