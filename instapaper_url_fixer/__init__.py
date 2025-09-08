@@ -1,6 +1,8 @@
 import logging
+import os
 
 from dotenv import load_dotenv
+from instapaper import Bookmark, Instapaper  # type: ignore[import-untyped]
 
 load_dotenv()
 
@@ -8,3 +10,6 @@ load_dotenv()
 def main() -> None:
     logging.basicConfig(level="INFO")
     logger = logging.getLogger(__name__)
+
+    i = Instapaper(os.getenv("INSTAPAPER_KEY"), os.getenv("INSTAPAPER_SECRET"))
+    i.login(os.getenv("EMAIL_ADDRESS"), os.getenv("PASSWORD"))
