@@ -13,3 +13,10 @@ def main() -> None:
 
     i = Instapaper(os.getenv("INSTAPAPER_KEY"), os.getenv("INSTAPAPER_SECRET"))
     i.login(os.getenv("EMAIL_ADDRESS"), os.getenv("PASSWORD"))
+    bookmarks: list[Bookmark] = []
+
+    while True:
+        new_bookmarks = i.bookmarks(
+            limit=5 + len(bookmarks),
+            have=",".join([str(a.bookmark_id) for a in bookmarks]),
+        )
