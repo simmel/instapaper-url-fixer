@@ -32,3 +32,12 @@ def main() -> None:
             bookmarks.extend(new_bookmarks)
             continue  # Continue if the inner loop wasn't broken.
         break  # Inner loop was broken, break the outer.
+
+
+def archive_url(logger: logging.Logger, instapaper: Instapaper, url: str) -> True:
+    logger.info("Getting archive URL for %r", url)
+    # HEAD https://web.archive.org/web/0/url
+    # < x-archive-redirect-reason: found capture at 20141117071805
+    # x-archive-redirect-reason: found capture at 20141117071805
+    # < location: https://web.archive.org/web/20141117071805/https://medium.com/stanford-select/keeping-secrets-84a7697bf89f
+    # location: https://web.archive.org/web/20141117071805/https://medium.com/stanford-select/keeping-secrets-84a7697bf89f
