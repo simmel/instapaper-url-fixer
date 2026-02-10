@@ -18,6 +18,7 @@ def main() -> None:
     i.login(os.getenv("EMAIL_ADDRESS"), os.getenv("PASSWORD"))
     bookmarks: list[Bookmark] = []
     http = httplib2.Http(timeout=10)
+    http.follow_redirects = False
 
     while True:
         new_bookmarks = i.bookmarks(
