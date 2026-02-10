@@ -1,6 +1,9 @@
 import logging
 import os
+import sys
+import urllib.parse
 
+import httplib2
 from dotenv import load_dotenv
 from instapaper import Bookmark, Instapaper  # type: ignore[import-untyped]
 
@@ -14,6 +17,7 @@ def main() -> None:
     i = Instapaper(os.getenv("INSTAPAPER_KEY"), os.getenv("INSTAPAPER_SECRET"))
     i.login(os.getenv("EMAIL_ADDRESS"), os.getenv("PASSWORD"))
     bookmarks: list[Bookmark] = []
+    http = httplib2.Http(timeout=10)
 
     while True:
         new_bookmarks = i.bookmarks(
@@ -27,15 +31,33 @@ def main() -> None:
             logging.info("%s", b)
             if not b.html or len(b.html) < 100:
                 logger.warning("%s needs archive URL", b)
-                break
+                switch_to_archive_url(logger, i, http, b)
+        bookmarks.extend(new_bookmarks)
+
+
+def switch_to_archive_url(
+    logger: logging.Logger,
+    instapaper: Instapaper,
+    http: httplib2.Http,
+    bookmark: Bookmark,
+) -> None:
+    logger.info("Getting archive URL for %r", bookmark.url)
+    headers = {
+    }
+
+    archive_url = f"https://web.archive.org/web/0/{urllib.parse.quote(bookmark.url)}"
+    try:
+        resp, content = http.request(archive_url, "HEAD", headers=headers)
+        if resp["status"] == "302":
+            _bm = Bookmark(instapaper, {"url": resp["location"]})
+            _bm.save()
+            logger.info("Replaced %s with %s", bookmark.url, _bm.url)
+            bookmark.delete()
         else:
-            bookmarks.extend(new_bookmarks)
-            continue  # Continue if the inner loop wasn't broken.
-        break  # Inner loop was broken, break the outer.
-
-
-def archive_url(logger: logging.Logger, instapaper: Instapaper, url: str) -> True:
-    logger.info("Getting archive URL for %r", url)
+            logger.error("No idea what to do, exiting: %r", resp)
+            sys._exit(1)
+    except Exception:
+        logger.exception("%r %r", resp, content)
     # HEAD https://web.archive.org/web/0/url
     # < x-archive-redirect-reason: found capture at 20141117071805
     # x-archive-redirect-reason: found capture at 20141117071805
