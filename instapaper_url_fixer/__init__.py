@@ -59,6 +59,11 @@ def switch_to_archive_url(
             _bm.save()
             logger.info("Replaced %s with %s", bookmark.url, _bm.url)
             bookmark.delete()
+        elif resp["status"].startswith("4"):
+            logger.error(
+                "Can't get archived version of %r",
+                bookmark.url,
+            )
         else:
             logger.error("No idea what to do, exiting: %r", resp)
             sys._exit(1)
