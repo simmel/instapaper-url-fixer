@@ -51,6 +51,7 @@ def switch_to_archive_url(
     }
 
     archive_url = f"https://web.archive.org/web/0/{urllib.parse.quote(bookmark.url)}"
+    resp, content = None, None
     try:
         resp, content = http.request(archive_url, "HEAD", headers=headers)
         if resp["status"] == "302":
