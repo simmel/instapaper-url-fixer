@@ -38,6 +38,16 @@ def main() -> None:
         bookmarks.extend(new_bookmarks)
 
 
+def handle_url(logger: logging.Logger, url: str) -> bool:
+    url_parsed = urllib.parse.urlsplit(url)
+    blocked_domains = ["reddit.com", "archive.org"]
+    for domain in blocked_domains:
+        if url_parsed.hostname.endswith(domain):
+            logger.info("Not handling reddit.com URLs")
+            return False
+    return True
+
+
 def switch_to_archive_url(
     logger: logging.Logger,
     instapaper: Instapaper,
@@ -49,6 +59,9 @@ def switch_to_archive_url(
         "User-Agent": f"{__metadata__['Name']}/"
         f"{__metadata__['Version']} (+{__metadata__['Home-page']})"
     }
+
+    if not handle_url(logger, bookmark.url):
+        return
 
     archive_url = f"https://web.archive.org/web/0/{urllib.parse.quote(bookmark.url)}"
     resp, content = None, None
