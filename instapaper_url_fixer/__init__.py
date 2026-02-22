@@ -42,7 +42,7 @@ def handle_url(logger: logging.Logger, url: str) -> bool:
     url_parsed = urllib.parse.urlsplit(url)
     blocked_domains = ["reddit.com", "archive.org"]
     for domain in blocked_domains:
-        if url_parsed.hostname.endswith(domain):
+        if url_parsed.hostname and url_parsed.hostname.endswith(domain):
             logger.info("Not handling reddit.com URLs")
             return False
     return True
