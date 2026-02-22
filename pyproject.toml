@@ -3,6 +3,7 @@ name = "instapaper-url-fixer"
 version = "0.1.0"
 description = ""
 authors = ["Simon Lundström <github-commits@soy.se>"]
+homepage = "https://github.com/simmel/instapaper-url-fixer"
 license = "ISC"
 readme = "README.md"
 

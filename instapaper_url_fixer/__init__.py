@@ -1,3 +1,4 @@
+import importlib.metadata as importlib_metadata
 import logging
 import os
 import sys
@@ -8,6 +9,8 @@ from dotenv import load_dotenv
 from instapaper import Bookmark, Instapaper  # type: ignore[import-untyped]
 
 load_dotenv()
+
+__metadata__ = importlib_metadata.metadata(__name__)
 
 
 def main() -> None:
@@ -44,6 +47,8 @@ def switch_to_archive_url(
 ) -> None:
     logger.info("Getting archive URL for %r", bookmark.url)
     headers = {
+        "User-Agent": f"{__metadata__['Name']}/"
+        f"{__metadata__['Version']} (+{__metadata__['Home-page']})"
     }
 
     archive_url = f"https://web.archive.org/web/0/{urllib.parse.quote(bookmark.url)}"
