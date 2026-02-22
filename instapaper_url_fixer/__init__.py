@@ -1,7 +1,6 @@
 import importlib.metadata as importlib_metadata
 import logging
 import os
-import sys
 import urllib.parse
 
 import httplib2
@@ -66,7 +65,7 @@ def switch_to_archive_url(
             )
         else:
             logger.error("No idea what to do, exiting: %r", resp)
-            sys._exit(1)
+            os._exit(1)
     except Exception:
         logger.exception("%r %r", resp, content)
     # HEAD https://web.archive.org/web/0/url
