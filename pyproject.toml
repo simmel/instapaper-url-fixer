@@ -19,6 +19,7 @@ isort = "^6.0.1"
 mypy = "^1.17.1"
 pylint = "^3.3.8"
 python-lsp-server = "^1.13.1"
+types-httplib2 = "^0.31.2.20260125"
 
 [tool.pylint]
     [tool.pylint.master]
