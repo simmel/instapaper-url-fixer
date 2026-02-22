@@ -24,7 +24,7 @@ def main() -> None:
 
     while True:
         new_bookmarks = i.bookmarks(
-            limit=5 + len(bookmarks),
+            limit=50 + len(bookmarks),
             have=",".join([str(a.bookmark_id) for a in bookmarks]),
         )
         if not new_bookmarks:
