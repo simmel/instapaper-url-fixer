@@ -56,7 +56,11 @@ def switch_to_archive_url(
         if resp["status"] == "302":
             _bm = Bookmark(instapaper, {"url": resp["location"]})
             _bm.save()
-            logger.info("Replaced %s with %s", bookmark.url, _bm.url)
+            logger.info(
+                "Replaced %s with %s",
+                bookmark.url,
+                _bm.url,  # pylint: disable=no-member
+            )
             bookmark.delete()
         elif resp["status"].startswith("4"):
             logger.error(
