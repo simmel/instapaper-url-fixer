@@ -70,7 +70,7 @@ def switch_to_archive_url(
         else:
             logger.error("No idea what to do, exiting: %r", resp)
             os._exit(1)
-    except Exception:
+    except Exception:  # pylint: disable=broad-exception-caught
         logger.exception("%r %r", resp, content)
     # HEAD https://web.archive.org/web/0/url
     # < x-archive-redirect-reason: found capture at 20141117071805
