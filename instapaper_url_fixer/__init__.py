@@ -72,6 +72,7 @@ def switch_to_archive_url(
             os._exit(1)
     except Exception:  # pylint: disable=broad-exception-caught
         logger.exception("%r %r", resp, content)
+    # pylint: disable=line-too-long
     # HEAD https://web.archive.org/web/0/url
     # < x-archive-redirect-reason: found capture at 20141117071805
     # x-archive-redirect-reason: found capture at 20141117071805
